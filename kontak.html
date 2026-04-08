@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hubungi Saya | Kontak Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h2>Mahasiswa<span>Portfolio</span></h2>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="profil.html">Profil</a></li>
+                    <li><a href="kontak.html" class="active">Kontak</a></li>
+                </ul>
+                <!-- Tombol Dark Mode dengan ikon dan teks yang menarik -->
+                <button id="darkModeToggle" class="dark-mode-btn">
+                    🌙 Dark Mode
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="contact-section">
+                <div class="contact-info">
+                    <h2>📬 Mari Berkolaborasi</h2>
+                    <p>Punya pertanyaan, saran, atau ingin berdiskusi tentang proyek? Jangan ragu untuk mengirim pesan melalui formulir di samping. Saya akan merespon secepatnya!</p>
+                    <div class="contact-detail">
+                        <p>📧 Email: naufalrmdn11@gmail.com</p>
+                        <p>📍 Kampus: Universitas Prof. Dr. Hamka</p>
+                        <p>🌐 Portfolio: naufalramadhan.my.id</p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h2>Kirim Pesan</h2>
+                    <!-- Form dengan validasi JavaScript yang lebih baik (tidak hanya alert) -->
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap</label>
+                            <input type="text" id="nama" name="nama" placeholder="Masukkan nama Anda">
+                            <small class="error-message" id="errorNama"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Alamat Email</label>
+                            <input type="email" id="email" name="email" placeholder="contoh@email.com">
+                            <small class="error-message" id="errorEmail"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="pesan">Pesan</label>
+                            <textarea id="pesan" name="pesan" rows="5" placeholder="Tulis pesan atau pertanyaan Anda di sini..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Kirim Pesan</button>
+                    </form>
+                    <div id="formSuccess" class="success-message" style="display: none;">✅ Pesan berhasil terkirim (demo).</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Mochammad Naufal Ramadhan | Mahasiswa Teknik Informatika</p>
+            <p>untuk mengembangkan personal branding</p>
+        </div>
+    </footer>
+
+    <!-- Script Dark Mode + Validasi Form -->
+    <script>
+        // ========== DARK MODE TOGGLE dengan localStorage ==========
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+
+        // Fungsi untuk menerapkan dark mode berdasarkan localStorage
+        function applyDarkMode() {
+            if (localStorage.getItem('darkMode') === 'enabled') {
+                body.classList.add('dark');
+                darkModeToggle.innerHTML = '☀️ Light Mode';
+            } else {
+                body.classList.remove('dark');
+                darkModeToggle.innerHTML = '🌙 Dark Mode';
+            }
+        }
+
+        // Panggil saat halaman dimuat
+        applyDarkMode();
+
+        // Event listener untuk tombol dark mode
+        darkModeToggle.addEventListener('click', () => {
+            if (body.classList.contains('dark')) {
+                body.classList.remove('dark');
+                localStorage.setItem('darkMode', 'disabled');
+                darkModeToggle.innerHTML = '🌙 Dark Mode';
+            } else {
+                body.classList.add('dark');
+                localStorage.setItem('darkMode', 'enabled');
+                darkModeToggle.innerHTML = '☀️ Light Mode';
+            }
+        });
+
+        // ========== VALIDASI FORM dengan JavaScript ==========
+        const form = document.getElementById('contactForm');
+        const namaInput = document.getElementById('nama');
+        const emailInput = document.getElementById('email');
+        const errorNama = document.getElementById('errorNama');
+        const errorEmail = document.getElementById('errorEmail');
+        const successDiv = document.getElementById('formSuccess');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Mencegah reload halaman
+            let isValid = true;
+
+            // Reset pesan error
+            errorNama.textContent = '';
+            errorEmail.textContent = '';
+            successDiv.style.display = 'none';
+
+            // Validasi Nama
+            if (namaInput.value.trim() === '') {
+                errorNama.textContent = 'Nama tidak boleh kosong.';
+                isValid = false;
+            }
+
+            // Validasi Email
+            const emailValue = emailInput.value.trim();
+            if (emailValue === '') {
+                errorEmail.textContent = 'Email tidak boleh kosong.';
+                isValid = false;
+            } else if (!emailValue.includes('@') || !emailValue.includes('.')) {
+                errorEmail.textContent = 'Masukkan email yang valid (contoh: nama@domain.com).';
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Tampilkan pesan sukses
+                successDiv.style.display = 'block';
+                form.reset(); // Reset form
+                // Sembunyikan pesan sukses setelah 3 detik
+                setTimeout(() => {
+                    successDiv.style.display = 'none';
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

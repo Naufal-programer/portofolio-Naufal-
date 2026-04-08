@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Lengkap | Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h2>Mahasiswa<span>Portfolio</span></h2>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="profil.html" class="active">Profil</a></li>
+                    <li><a href="kontak.html">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="profile-detail">
+                <div class="profile-header">
+                    <img src="naufal.foto.jpeg" alt="Foto Profil Mochammad Naufal Ramadhan" class="profile-img-large" onerror="this.src='https://randomuser.me/api/portraits/men/32.jpg'">
+                    <div class="profile-info">
+                        <h1>Mochammad Naufal Ramadhan</h1>
+                        <p class="nim">NIM : 2403015091</p>
+                        <p class="jurusan">Jurusan : Teknik Informatika</p>
+                        <p class="fakultas">Fakultas Teknologi Industri dan Informatika</p>
+                    </div>
+                </div>
+
+                <!-- Bagian Deskripsi Diri dengan fitur "Tampilkan Lebih Banyak" -->
+                <div class="profile-bio">
+                    <h2>📖 Deskripsi Diri</h2>
+                    <div id="deskripsiContainer">
+                        <p id="deskripsiSingkat">
+                            Seorang mahasiswa semester 6 yang memiliki ketertarikan besar pada dunia pemrograman web dan pengalaman pengguna. Saya percaya bahwa teknologi yang baik adalah yang mampu menyelesaikan masalah nyata.
+                        </p>
+                        <p id="deskripsiLengkap" style="display: none;">
+                            Saat ini aktif mengerjakan proyek-proyek open source dan terus belajar framework modern seperti React dan Laravel. Saya juga suka berbagi ilmu melalui komunitas kampus. Selain itu, saya mengikuti berbagai bootcamp dan kompetisi coding untuk mengasah kemampuan. Target saya ke depan adalah menjadi full-stack developer yang mampu menciptakan solusi digital berdampak luas bagi masyarakat.
+                        </p>
+                    </div>
+                    <button id="toggleDeskripsiBtn" class="btn-toggle">Tampilkan Lebih Banyak</button>
+                </div>
+
+                <div class="profile-hobi-cita">
+                    <div class="hobi">
+                        <h2>🎯 Hobi</h2>
+                        <ul>
+                            <li>📚 Membaca buku teknologi & fiksi ilmiah</li>
+                            <li>💻 Coding challenge (LeetCode, Frontend Mentor)</li>
+                            <li>🎧 Mendengarkan musik sambil ngoding</li>
+                            <li>🏸 Olahraga bulutangkis</li>
+                        </ul>
+                    </div>
+                    <div class="cita">
+                        <h2>✨ Cita-cita</h2>
+                        <p>Menjadi seorang <strong>Technical Lead</strong> di perusahaan teknologi terkemuka sekaligus membangun startup ed-tech yang membantu generasi muda Indonesia belajar coding dengan cara yang menyenangkan.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Mochammad Naufal Ramadhan | Mahasiswa Teknik Informatika</p>
+            <p>untuk mengembangkan personal branding</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript untuk fitur Tampilkan Lebih Banyak -->
+    <script>
+        // DOM Manipulation: menangani tombol toggle deskripsi
+        const btnToggle = document.getElementById('toggleDeskripsiBtn');
+        const singkat = document.getElementById('deskripsiSingkat');
+        const lengkap = document.getElementById('deskripsiLengkap');
+        
+        let isExpanded = false;
+        
+        btnToggle.addEventListener('click', function() {
+            if (!isExpanded) {
+                // Sembunyikan teks singkat, tampilkan teks lengkap
+                singkat.style.display = 'none';
+                lengkap.style.display = 'block';
+                btnToggle.textContent = 'Tampilkan Lebih Sedikit';
+                isExpanded = true;
+            } else {
+                // Tampilkan teks singkat, sembunyikan teks lengkap
+                singkat.style.display = 'block';
+                lengkap.style.display = 'none';
+                btnToggle.textContent = 'Tampilkan Lebih Banyak';
+                isExpanded = false;
+            }
+        });
+    </script>
+</body>
+</html>

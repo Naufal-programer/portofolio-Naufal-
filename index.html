@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda | Profil Mahasiswa</title>
+    <style>
+        /* ========== DARK MODODE CSS (Internal sementara) ========== */
+        :root {
+            --bg-body: #f8fafc;
+            --text-primary: #0f172a;
+            --bg-card: #ffffff;
+            --border-light: #e2e8f0;
+            --header-bg: #ffffff;
+            --footer-bg: #0f172a;
+            --footer-text: #cbd5e1;
+            --btn-bg: #3b82f6;
+            --btn-hover: #2563eb;
+        }
+
+        body.dark {
+            --bg-body: #0f172a;
+            --text-primary: #f1f5f9;
+            --bg-card: #1e293b;
+            --border-light: #334155;
+            --header-bg: #1e293b;
+            --footer-bg: #020617;
+            --footer-text: #94a3b8;
+            --btn-bg: #3b82f6;
+            --btn-hover: #60a5fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            padding: 16px 0;
+            transition: background-color 0.3s;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .logo span {
+            color: #3b82f6;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav ul li a:hover {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+
+        nav ul li a.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+            font-weight: 600;
+        }
+
+        .dark-mode-btn {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+            color: var(--text-primary);
+        }
+
+        .dark-mode-btn:hover {
+            background-color: var(--btn-bg);
+            color: white;
+            border-color: var(--btn-bg);
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+            margin-bottom: 64px;
+            background: var(--bg-card);
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            transition: background 0.3s;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .highlight {
+            color: #3b82f6;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--btn-bg);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--btn-hover);
+            transform: translateY(-2px);
+        }
+
+        .hero-image img {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 28px;
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2:after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 3px;
+            background: #3b82f6;
+            margin-top: 8px;
+            border-radius: 4px;
+        }
+
+        .card-container {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 28px;
+            flex: 1;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-light);
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .skill-item {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        body.dark .skill-item {
+            background-color: #1e293b;
+            color: #7dd3fc;
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            text-align: center;
+            padding: 32px 0;
+            margin-top: 40px;
+            transition: background 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column-reverse; text-align: center; }
+            .card-container { flex-direction: column; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h2>Mahasiswa<span>Portfolio</span></h2>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Beranda</a></li>
+                    <li><a href="profil.html">Profil</a></li>
+                    <li><a href="kontak.html">Kontak</a></li>
+                </ul>
+                <button id="darkModeToggle" class="dark-mode-btn">🌙 Dark Mode</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="hero">
+                <div class="hero-text">
+                    <h1>Halo, Saya <span class="highlight">Mochammad Naufal Ramadhan</span> 👋</h1>
+                    <p>Mahasiswa Teknik Informatika Universitas Prof DR. Hamka, yang sangat antusias dalam dunia web development dan teknologi kreatif.</p>
+                    <a href="profil.html" class="btn">Kenali Lebih Lanjut</a>
+                </div>
+                <div class="hero-image">
+                    <img src="naufal.foto.jpeg" alt="Foto Diri" onerror="this.src='https://randomuser.me/api/portraits/men/32.jpg'">
+                </div>
+            </section>
+
+            <section class="interests">
+                <h2>🌟 Minat & Cita-cita</h2>
+                <div class="card-container">
+                    <div class="card">
+                        <h3>Minat</h3>
+                        <p>💻 Pengembangan Web Modern<br>📱 Mobile App<br>☁️ Cloud Computing</p>
+                    </div>
+                    <div class="card">
+                        <h3>Cita-cita</h3>
+                        <p>🚀 Menjadi Full-Stack Developer handal dan berkontribusi pada startup teknologi global.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="skills">
+                <h2>⚙️ Kemampuan Dasar Web</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">HTML5</div>
+                    <div class="skill-item">CSS3</div>
+                    <div class="skill-item">JavaScript</div>
+                    <div class="skill-item">Python</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Mochammad Naufal Ramadhan | Teknik Informatika</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark Mode Toggle - Internal JavaScript
+        const toggleBtn = document.getElementById('darkModeToggle');
+        if (toggleBtn) {
+            // Cek localStorage
+            if (localStorage.getItem('darkMode') === 'enabled') {
+                document.body.classList.add('dark');
+                toggleBtn.textContent = '☀️ Light Mode';
+            }
+            toggleBtn.addEventListener('click', () => {
+                document.body.classList.toggle('dark');
+                const isDark = document.body.classList.contains('dark');
+                localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+                toggleBtn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+            });
+        } else {
+            console.error('Tombol dark mode tidak ditemukan!');
+        }
+    </script>
+</body>
+</html>
